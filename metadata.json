@@ -1,0 +1,6 @@
+{
+  "name": "Crown & Bastion",
+  "description": "Isometric medieval real-time strategy game with economy, connected walls and wall-mounted defenses, 14 unit types, 8 generals, ages, technology, and tactical AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

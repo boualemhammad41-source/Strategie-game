@@ -1421,7 +1421,7 @@ function drawTile(
           ? 'grass'
           : 'sand'
         : 'grass';
-    const pat = getTerrainPattern(ctx, grainKind);
+    const pat = null as CanvasPattern | null;
     if (pat) {
       ctx.save();
       ctx.clip();
@@ -1789,7 +1789,7 @@ function drawBuilding(
   const lCol = factionLight(fac);
 
   ctx.save();
-  if (b.hitFlash > 0) ctx.filter = 'brightness(1.5)';
+  
 
   // Selection diamond
   if (isSelected) {
@@ -2671,7 +2671,7 @@ function drawUnit(
   const isSiege = UNITS[u.type].category === 'siege';
 
   ctx.save();
-  if (u.hitFlash > 0) ctx.filter = 'brightness(1.65)';
+  
 
   // Idle player worker pulsing amber indicator ring
   if (

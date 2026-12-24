@@ -655,7 +655,7 @@ export default function App() {
       const c = canvasRef.current;
       if (!c) return;
       const { w, h } = getViewportSize();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       c.width = Math.floor(w * dpr);
       c.height = Math.floor(h * dpr);
       c.style.width = `${w}px`;
@@ -891,7 +891,7 @@ export default function App() {
 
       const mini = minimapRef.current;
       const mctx = mini?.getContext('2d');
-      if (mini && mctx && eng.phase === 'playing') {
+      if (mini && mctx && eng.phase === 'playing' && Math.floor(now / 200) !== Math.floor((now - dt * 1000) / 200)) {
         renderMinimap(mctx, eng, cam, w, h, mini.width);
       }
 

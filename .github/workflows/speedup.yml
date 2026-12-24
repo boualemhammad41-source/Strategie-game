@@ -1,0 +1,36 @@
+name: Speed up rendering
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch and commit
+        run: |
+          python3 - <<'EOF'
+          def patch(path, old, new):
+              s = open(path, encoding="utf-8").read()
+              assert s.count(old) == 1, "not found: " + old
+              open(path, "w", encoding="utf-8").write(s.replace(old, new))
+
+          app = "src/App.tsx"
+          ren = "src/game/renderer.ts"
+          patch(app, "window.devicePixelRatio || 1, 2)", "window.devicePixelRatio || 1, 1.25)")
+          patch(app, "if (mini && mctx && eng.phase === 'playing') {",
+                "if (mini && mctx && eng.phase === 'playing' && Math.floor(now / 200) !== Math.floor((now - dt * 1000) / 200)) {")
+          patch(ren, "const pat = getTerrainPattern(ctx, grainKind);",
+                "const pat = null as CanvasPattern | null;")
+          patch(ren, "if (b.hitFlash > 0) ctx.filter = 'brightness(1.5)';", "")
+          patch(ren, "if (u.hitFlash > 0) ctx.filter = 'brightness(1.65)';", "")
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Improve rendering performance on mobile"
+          git push

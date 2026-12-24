@@ -1,0 +1,14 @@
+{
+	"appId": "com.crownbastion.rts",
+	"appName": "Crown & Bastion",
+	"webDir": "dist",
+	"backgroundColor": "#141210",
+	"server": {
+		"androidScheme": "http",
+		"cleartext": true
+	},
+	"android": {
+		"allowMixedContent": true,
+		"backgroundColor": "#141210"
+	}
+}

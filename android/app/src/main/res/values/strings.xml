@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Crown &amp; Bastion</string>
+    <string name="title_activity_main">Crown &amp; Bastion</string>
+    <string name="package_name">com.crownbastion.rts</string>
+    <string name="custom_url_scheme">com.crownbastion.rts</string>
+</resources>
